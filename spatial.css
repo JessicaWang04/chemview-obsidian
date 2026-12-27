@@ -1,0 +1,97 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* All 3D controls inherit the vault's UI font, color and radius tokens. */
+.cv3-launch,.cv3-heading,.cv3-tools,.cv3-actions {
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;
+}
+.cv3-launch {margin-left:auto;flex-shrink:0;gap:6px}
+.cv3-launch button,.cv3-panel button,.cv-block .cv3-read {
+  font-size:var(--font-ui-small);font-family:var(--font-interface);cursor:pointer;
+}
+.cv3-launch button:disabled,.cv3-panel button:disabled {cursor:default}
+.cv-block .cv3-read {
+  position:absolute;right:44px;top:6px;min-width:36px;
+  color:var(--text-muted);font-size:var(--font-ui-smaller);font-weight:600;
+  background:var(--background-primary);box-shadow:var(--input-shadow);
+}
+.cm-editor .cv-block .cv3-read {right:78px}
+body.is-mobile .cv-block .cv3-read {right:4px}
+.cv-block .cv3-read:hover {color:var(--text-accent)}
+.cv3-file {font-size:var(--font-ui-small);cursor:pointer}
+.cv-inline:has(.cv3-file) {width:auto}
+.cv-entry:has(.cv3-file) {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px}
+.cv-entry:has(.cv3-file) svg {flex-basis:100%}
+.cv-modal.cv-with-3d .cv-context {display:flex}
+.modal.cv3-modal {
+  width:min(890px,95vw);max-width:96vw;max-height:94vh;max-height:94dvh;
+  padding:20px 22px;overflow:auto;
+}
+.cv3-modal .modal-header {margin-bottom:6px}
+.cv3-modal .modal-title {text-align:left;font-size:var(--font-ui-large);font-weight:600}
+.cv3-panel {display:flex;flex-direction:column;gap:12px;overflow:visible;min-width:0}
+.cv3-panel>* {flex:none}
+.cv3-panel [hidden] {display:none!important}
+.cv3-heading {justify-content:space-between}
+.cv3-heading strong {font-variant-numeric:tabular-nums;font-size:var(--font-ui-medium)}
+.cv3-selector {max-width:100%}
+.cv3-info,.cv3-check,.cv3-note,.cv3-instruction,.cv3-projection span,.cv3-empty {
+  font-size:var(--font-ui-small);line-height:1.55;color:var(--text-muted);overflow-wrap:anywhere;
+}
+.cv3-board {display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--background-modifier-border);border-radius:var(--radius-m);overflow:hidden}
+.cv3-split {grid-template-columns:minmax(0,1fr) minmax(210px,31%)}
+.cv3-stage {height:clamp(265px,46vh,495px);height:clamp(265px,46dvh,495px);position:relative;min-width:0}
+.cv3-model {min-width:0;background:var(--background-primary)}
+.cv3-side {display:none}
+.cv3-split .cv3-side {
+  display:flex;flex-direction:column;min-width:0;align-items:stretch;
+  background:var(--background-secondary);border-left:1px solid var(--background-modifier-border);
+  padding:14px;gap:10px;
+}
+.cv3-subtitle {font-size:var(--font-ui-small);font-weight:600;color:var(--text-normal)}
+.cv3-projection {position:relative;flex:1;min-height:105px}
+.cv3-projection svg {position:absolute;inset:0;display:block;width:100%;height:100%;color:var(--text-normal)}
+.cv3-projection span,.cv3-empty {position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:10px}
+.cv3-check {text-align:center;color:var(--text-muted)}
+.cv3-tools {padding:6px 8px;gap:3px;border-top:1px solid var(--background-modifier-border);justify-content:center}
+.cv3-tools>button {
+  min-height:34px;background:transparent;border:0;box-shadow:none;padding:4px 10px;
+  border-radius:var(--radius-s);color:var(--text-normal);
+}
+.cv3-tools>button:hover {background:var(--background-modifier-hover)}
+.cv3-tools>button[aria-pressed=true] {background:var(--background-modifier-active-hover);color:var(--text-accent)}
+.cv3-sep {height:1.1em;border-left:1px solid var(--background-modifier-border);margin:0 4px}
+.cv3-note.cv3-alert {color:var(--text-error)}
+.cv3-actions {justify-content:flex-end;padding-top:12px;border-top:1px solid var(--background-modifier-border)}
+.cv3-actions button {font-size:var(--font-ui-medium);min-height:34px}
+.cv3-instruction {margin-right:auto}
+@media(max-width:670px){
+  .modal.cv3-modal{padding:15px 12px}
+  .cv3-panel {gap:8px}
+  .cv3-split {grid-template-columns:minmax(0,1fr)}
+  .cv3-split .cv3-side {display:grid;grid-template-columns:minmax(110px,1fr) 46%;align-items:start;gap:6px;padding:10px;
+    border-left:0;border-top:1px solid var(--background-modifier-border)}
+  .cv3-check {text-align:left}
+  .cv3-projection {grid-column:2;grid-row:1 / span 2;min-height:100px}
+  .cv3-stage {height:clamp(230px,39dvh,390px)}
+  .cv3-tools {justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:3px 5px}
+  .cv3-tools button {flex:none;padding:4px 8px}
+  .cv3-instruction {display:none}
+  .cv3-actions {padding-top:8px;position:sticky;bottom:0;z-index:1;background:var(--background-primary)}
+  .cv3-launch {margin-left:0}
+}
+@media (max-height:510px) and (min-width:660px){
+  .cv-modal.cv-with-3d .cv-panel .cv-context {grid-column:2;grid-row:1}
+  .cv-modal.cv-with-3d .cv-panel .cv-context>span {display:none}
+  .cv-modal.cv-with-3d .cv-panel .cv-context .cv3-launch{margin:0}
+  .cv-modal.cv-with-3d .cv-panel {grid-template-rows:auto auto 1fr auto auto}
+  .cv-modal.cv-with-3d .cv-panel .cv-padhost {grid-row:1/6}
+  .cv-modal.cv-with-3d .cv-panel .cv-footer {grid-row:5}
+  .modal.cv3-modal {padding:10px 14px;max-height:97dvh}
+  .cv3-panel {gap:6px}
+  .cv3-panel .cv3-stage {height:clamp(136px,calc(95dvh - 231px),260px)}
+  .cv3-actions {padding-top:5px}
+  .cv3-tools {padding:2px;gap:0}
+}
+@media(pointer:coarse){
+ .cv3-panel .cv3-tools button,.cv3-launch button,.cv3-actions button {min-height:44px;min-width:44px}
+}
+

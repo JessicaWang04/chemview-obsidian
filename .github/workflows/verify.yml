@@ -1,0 +1,19 @@
+name: Verify ChemView
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm run verify
+      - run: npm audit --audit-level=moderate
+

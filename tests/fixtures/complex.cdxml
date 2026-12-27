@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CDXML BondLength="20" LabelFont="3" CaptionFont="3" LabelSize="10" CaptionSize="10" LineWidth="1" BondSpacing="18">
+<fonttable><font id="3" charset="iso-8859-1" name="Arial"/><font id="4" name="Times New Roman"/></fonttable>
+<colortable><color r="1" g="1" b="1"/><color r="0" g="0" b="0"/><color r="1" g="0" b="0"/><color r="0" g="0" b="1"/></colortable>
+<page id="900" BoundingBox="0 0 320 180">
+<fragment id="100">
+<n id="1" p="45.0000 90.0000" Element="6"/>
+<n id="2" p="55.0000 107.3205" Element="6"/>
+<n id="3" p="75.0000 107.3205" Element="6"/>
+<n id="4" p="85.0000 90.0000" Element="6"/>
+<n id="5" p="75.0000 72.6795" Element="6"/>
+<n id="6" p="55.0000 72.6795" Element="6"/>
+<n id="7" p="25 90" Element="9"><t p="22 93"><s font="3" size="10" face="96">F</s></t></n>
+<b id="11" B="1" E="2" Order="2"/>
+<b id="12" B="2" E="3" Order="1"/>
+<b id="13" B="3" E="4" Order="2"/>
+<b id="14" B="4" E="5" Order="1"/>
+<b id="15" B="5" E="6" Order="2"/>
+<b id="16" B="6" E="1" Order="1"/>
+<b id="17" B="1" E="7" Order="1" color="4"/>
+</fragment>
+<fragment id="200">
+<n id="21" p="220 90" Element="6"/>
+<n id="22" p="202.68 100" Element="6"/>
+<n id="23" p="220 70" Element="8" NumHydrogens="1"><t p="216 73"><s font="3" size="10" face="96">OH</s></t></n>
+<n id="24" p="237.32 100" NodeType="Fragment">
+<fragment id="300">
+<n id="31" p="237.32 100" NodeType="ExternalConnectionPoint"/>
+<n id="32" p="254.64 90" Element="6"/>
+<n id="33" p="271.96 100" Element="6"/>
+<b id="34" B="31" E="32" Order="1"/><b id="35" B="32" E="33" Order="1"/>
+</fragment>
+<t p="234 103"><s font="3" size="10" face="96">Et</s></t></n>
+<b id="25" B="21" E="22" Order="1"/><b id="26" B="21" E="23" Order="1" Display="WedgeBegin" color="5"/><b id="27" B="21" E="24" Order="1"/>
+</fragment>
+<arrow id="401" BoundingBox="110 90 175 90" Tail3D="110 90 0" Head3D="175 90 0" ArrowheadHead="Full" ArrowheadType="Solid" HeadSize="1000" ArrowheadWidth="220"/>
+<t id="402" p="127 78" BoundingBox="127 68 164 82"><s font="3" size="10">H</s><s font="3" size="8" face="32">2</s><s font="3" size="10">O</s></t>
+<t id="403" p="113 116" BoundingBox="110 104 165 118"><s font="4" size="12" face="1">A</s><s font="4" size="9" face="64">+</s><s font="4" size="10">  /  B</s></t>
+<graphic id="404" GraphicType="Rectangle" BoundingBox="280 135 10 40" RectangleType="RoundEdge" color="5"/>
+<graphic id="405" GraphicType="Bracket" BracketType="Square" BoundingBox="184 117 184 59"/>
+<graphic id="406" GraphicType="Bracket" BracketType="Square" BoundingBox="265 59 265 117"/>
+<bracketedgroup id="407" BracketedObjectIDs="200" BracketUsage="Generic" BoundingBox="184 59 265 117"><bracketattachment id="408" GraphicID="405"/><bracketattachment id="409" GraphicID="406"/></bracketedgroup>
+<t id="410" p="15 29" BoundingBox="15 14 230 31"><s font="4" size="14" face="1" color="5">Layout test  |  </s><s font="4" size="12" face="2">reference pair</s></t>
+<scheme id="500"><step id="501" ReactionStepReactants="100" ReactionStepProducts="200" ReactionStepArrows="401" ReactionStepObjectsAboveArrow="402"/></scheme>
+</page>
+</CDXML>

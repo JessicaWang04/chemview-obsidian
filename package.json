@@ -1,0 +1,32 @@
+{
+  "name": "chemview-obsidian",
+  "version": "0.5.0",
+  "description": "Offline molecular drawing and reaction records for Obsidian",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node build.mjs watch",
+    "build": "node build.mjs",
+    "test": "node build.mjs test",
+    "check": "tsc --noEmit",
+    "verify": "npm run build && npm test && node tools/verify.mjs",
+    "test:browser": "node tests/lab-browser.cjs"
+  },
+  "keywords": [
+    "obsidian",
+    "chemistry",
+    "cdxml",
+    "chemdraw",
+    "molecular"
+  ],
+  "author": "JessicaWang04",
+  "license": "MPL-2.0",
+  "devDependencies": {
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.13",
+    "@types/node": "20.19.43",
+    "esbuild": "0.28.2",
+    "obsidian": "1.16.0",
+    "typescript": "5.3.3"
+  },
+  "private": true
+}

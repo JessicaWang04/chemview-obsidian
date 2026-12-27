@@ -1,0 +1,10 @@
+{
+  "id": "chemview",
+  "name": "ChemView",
+  "version": "0.5.0",
+  "minAppVersion": "1.15.0",
+  "description": "Draw molecules and reactions, inspect 3D structures and calculate stoichiometry in local Markdown notes.",
+  "author": "JessicaWang04",
+  "isDesktopOnly": true,
+  "authorUrl": "https://github.com/JessicaWang04"
+}

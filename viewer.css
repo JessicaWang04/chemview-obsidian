@@ -1,0 +1,23 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+canvas.cv-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  font: inherit;
+  border-radius: inherit;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+canvas.cv-3d-canvas:active { cursor: grabbing; }
+canvas.cv-3d-canvas:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+

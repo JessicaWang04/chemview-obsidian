@@ -1,0 +1,16 @@
+node_modules
+main.js
+*.js.map
+data.json
+dist/
+styles.css
+.test-out/
+*.zip
+release-review/
+.env
+.env.*
+.obsidian/
+*.log
+.npmrc
+.DS_Store
+Thumbs.db
