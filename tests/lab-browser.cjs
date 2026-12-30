@@ -147,6 +147,19 @@ assert.equal(await page.locator('.cv4-picker .cv4-detail').innerText(),'Found 1 
 // The previous test leaves three nested dialogs open. Use an isolated editor for text commands.
 await page.evaluate(()=>document.querySelectorAll('.modal-container').forEach(e=>e.remove()));
 await page.setViewportSize({width:390,height:844});
+await page.evaluate(()=>invokeText('insert-structure','CCO',0,3));
+await click('.cv6-names');
+assert.deepEqual(await page.locator('.cv6-name').allTextContents(),['乙醇','ethanol']);
+await click('.cv6-copy-names');
+assert.equal(await page.evaluate(()=>window.copied),'乙醇 (ethanol)');
+await click('.cv6-return');
+await page.fill('.cv-input','COC');
+assert.ok(await page.locator('.cv6-names').isDisabled());
+await click('.cv-generate');await click('.cv6-names');
+assert.deepEqual(await page.locator('.cv6-name').allTextContents(),['甲氧基甲烷','methoxymethane']);
+await shot('names-390');
+await click('.cv6-insert-names');
+assert.equal(await page.evaluate(()=>window.doc),'\x60chem:COC\x60 甲氧基甲烷 (methoxymethane)');
 await page.evaluate(()=>invokeText('molar-mass','salt Ca(OH)2',5,12));
 assert.match(await page.locator('.cv6-value').innerText(),/74\.09/);
 await shot('mass-390');

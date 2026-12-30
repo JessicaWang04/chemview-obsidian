@@ -106,3 +106,9 @@
   .is-mobile .cv-modal .cv-panel .cv-footer .cv-actions{width:100%;justify-content:flex-end}
   .is-mobile .cv-modal .cv-panel .cv-footer{flex-wrap:wrap}
 }
+
+.cv6-tools .cv6-name{user-select:text;-webkit-user-select:text;font-size:1.15em}
+.cv6-tools .cv6-view .cv6-name + button{font-size:var(--font-ui-small)}
+.cv-modal .cv-context .cv3-launch{max-width:100%;flex-shrink:1}
+.cv-modal .cv-context .cv6-names{font-weight:600;color:var(--text-accent)}
+.is-mobile .cv-modal .cv-context .cv3-launch button{padding:6px 9px;min-height:44px}

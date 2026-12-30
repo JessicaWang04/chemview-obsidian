@@ -17,6 +17,12 @@ Open a note in editing mode. Select the sigma icon or run **ChemView: Chemistry 
 
 On mobile, tap an inline drawing to reopen it, swipe the tool strips for more tools, and use the button under a reaction to edit it. Switch between cards and the full table in the reaction editor. Android 14 emulator checks used Obsidian 1.16.2. iOS and physical devices have not been verified. Back up the vault before installing a preview.
 
+## Name a drawing in English and Chinese
+
+Choose **Names** in the drawing editor. The result is calculated offline from one connected molecule on the canvas. After changing a SMILES string, choose **Draw** first. You can copy either name or both. For a new structure, **Insert structure with names** adds a plain-text caption. Recalculate after an edit. Existing captions do not update automatically.
+
+The rule set covers a subset of neutral organic compounds, including simple chains, linear alkyl substituents, common functional groups, selected benzene derivatives, cycloalkanes and a few heterocycles. Simple R/S and E/Z cases are supported when ligand priorities are distinguishable within two shells. More complex or unresolved cases can be refused. No database or web lookup is used. This is not a complete IUPAC or Chinese nomenclature implementation. Verify names before scholarly use.
+
 ## Draw your first molecule
 
 1. Open a Markdown note in editing mode. Select the hexagon in the ribbon or run **ChemView: Insert or edit an inline structure**.

@@ -10,8 +10,10 @@ import {ElementPicker} from './lab/picker';
 import {groups,Op} from './lab/operations';
 import {SpatialPanel} from './three/panel';
 import type {StoredShape} from './three/session';
+import {NamePanel} from './text/name-panel';
+import {label as bilingual} from './text/formula';
 
-export type Draft={graph:ChemFragment; smiles:string; mode:Mode; keepLayout:boolean};
+export type Draft={graph:ChemFragment; smiles:string; mode:Mode; keepLayout:boolean;caption?:string};
 export interface EditSpec{
   graph?:ChemFragment; smiles?:string; mode:Mode; newEntry?:boolean;
   linked?:string; initialError?:string; preserveSource?:boolean; component?:boolean;
@@ -51,7 +53,7 @@ abstract class Panel extends Modal{
     this.saveBtn=btn(actions,label,'mod-cta cv-commit',()=>void this.commit());
     return left;
   }
-  private async commit(){
+  protected async commit(){
     if(this.busy||this.exitPrompt||this.saveBtn.disabled)return;
     this.busy=true;this.saveBtn.disabled=true;this.contentEl.inert=true;
     try{this.note.empty();await this.save();this.changed=false;this.busy=false;super.close();}
@@ -70,6 +72,8 @@ abstract class Panel extends Modal{
 }
 
 export class StructurePanel extends Panel{
+  private caption?:string;
+  private names?:NamePanel;
   private spatial?:SpatialPanel;
   private readonly cameras=new WeakMap<object,StoredShape>();
   private readonly presentation=new WeakMap<object,{smiles?:string,keep:boolean,chosen:boolean,changed:boolean}>();
@@ -98,6 +102,19 @@ export class StructurePanel extends Panel{
     this.spatialActions=header.createDiv({cls:'cv3-launch'});
     btn(this.spatialActions,tr('3D 预览'),'cv3-preview',()=>this.open3D(false));
     btn(this.spatialActions,tr('3D 整理'),'cv3-clean',()=>this.open3D(true));
+    btn(this.spatialActions,bilingual('Names','中英命名'),'cv6-names',()=>{
+      if(this.dirtyText||!this.pad)return;
+      const pad=this.pad,at=pad.checkpoint;
+      const insert=(caption:string)=>{
+        if(this.busy||this.pad!==pad||pad.checkpoint!==at||this.dirtyText){
+          hint(this.note,tr('画布已变化，请重新选择分子。'));return;
+        }
+        this.caption=caption;
+        void this.commit().finally(()=>{this.caption=undefined});
+      };
+      this.names=new NamePanel(this.app,pad.getGraph(),s.newEntry&&!s.linked&&!s.component?insert:undefined);
+      this.names.open();
+    });
     const controls=el.createDiv({cls:'cv-line'});
     this.field=controls.createEl('input',{cls:'cv-input',attr:{type:'text',placeholder:tr('输入 SMILES，例如 CC#N'),spellcheck:'false',autocomplete:'off','aria-label':'SMILES'}});
     this.field.setAttribute('autocapitalize','off');
@@ -198,6 +215,11 @@ export class StructurePanel extends Panel{
   private syncSpatial(){
     const enabled=!!this.pad?.getGraph().bonds.length&&!this.dirtyText;
     for(const b of this.spatialActions.querySelectorAll('button')){
+      if(b.classList.contains('cv6-names')){
+        b.disabled=this.dirtyText||!this.pad?.getGraph().atoms.length;
+        b.title=bilingual('Name the structure on the canvas','从画布结构生成中英文名称');
+        continue;
+      }
       b.disabled=!enabled;
       b.title=enabled?(b.classList.contains('cv3-preview')?tr('在副本上旋转和缩放'):tr('计算构象，选择角度投影回二维画布')):
         (this.dirtyText?tr('请先生成输入的结构'):tr('请先绘制一个分子'));
@@ -288,9 +310,9 @@ export class StructurePanel extends Panel{
     if(!graph.atoms.length)throw Error(tr('请先绘制结构或输入 SMILES。'));
     if(!this.currentSmiles&&!this.keep.checked&&!this.spec.linked)throw Error(this.error||tr('请保留绘图布局。'));
     if(!this.spec.newEntry&&!this.changed&&this.mode===this.spec.mode)return;
-    await this.spec.save({graph,smiles:this.currentSmiles,mode:this.mode,keepLayout:!!this.spec.linked||this.keep.checked});
+    await this.spec.save({graph,smiles:this.currentSmiles,mode:this.mode,keepLayout:!!this.spec.linked||this.keep.checked,caption:this.caption});
   }
-  onClose(){this.spatial?.close();this.spatial=undefined;this.pad?.destroy();this.pad=undefined;this.contentEl.empty()}
+  onClose(){this.names?.close();this.names=undefined;this.spatial?.close();this.spatial=undefined;this.pad?.destroy();this.pad=undefined;this.contentEl.empty()}
 }
 
 export class OriginalPanel extends Panel{

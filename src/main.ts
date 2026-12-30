@@ -354,12 +354,13 @@ export default class ChemView extends Plugin {
   }
 
   private async saveDraft(t:Target,d:Draft){
+    const caption=!t.token&&d.caption?d.caption:'';
     const data=d.keepLayout?validateMol(d.graph):d.smiles;
     if(!d.keepLayout)graphFrom(data,'smiles');
     let insert:string;
     if(d.mode==='block'){
       const lang=d.keepLayout?(t.token?.lang==='mol'?'mol':'chemview'):(t.token?.lang==='smiles'?'smiles':'chemview');
-      const text=block(data,lang,t.token?.fence);
+      const text=block(data,lang,t.token?.fence)+(caption?'\n\n'+caption:'');
       insert=t.token?.kind==='block'?text:atLine(t.source,t.from,t.to,text);
     }else if(d.keepLayout){
       // Never delete files on undo or failure: the newly created drawing can be recovered.
@@ -367,10 +368,10 @@ export default class ChemView extends Plugin {
       const path=await this.app.fileManager.getAvailablePathForAttachment('ChemView-'+Date.now()+'.mol',t.path);
       if(/[[\]|#^\r\n]/.test(path))throw Error(tr('附件路径含不支持的链接字符，请调整附件目录。'));
       const file=await this.app.vault.create(path,data);
-      insert='[['+file.path+'|'+tr(alias)+']]';
+      insert='[['+file.path+'|'+tr(alias)+']]'+(caption?' '+caption:'');
       try{await this.replace(t,insert)}catch(e){throw Error(asText(e)+tr(' 新稿在 ')+file.path)}
       return;
-    }else insert=inlineSmiles(data);
+    }else insert=inlineSmiles(data)+(caption?' '+caption:'');
     await this.replace(t,insert);
   }
   private async ensureFresh(t:Target){
