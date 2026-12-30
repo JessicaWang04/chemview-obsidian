@@ -31,7 +31,7 @@ const opts={entryPoints:['src/main.ts'],outfile:'main.js',bundle:true,platform:'
    if(result.errors.length)return;
    fs.mkdirSync(dest,{recursive:true});
    fs.writeFileSync('dist/build-meta.json',JSON.stringify(result.metafile,null,2));
-   fs.writeFileSync('styles.css',['base.css','draw.css','viewer.css','spatial.css','lab.css'].map(n=>fs.readFileSync(n,'utf8')).join('\n'));
+   fs.writeFileSync('styles.css',['base.css','draw.css','viewer.css','spatial.css','lab.css','text.css'].map(n=>fs.readFileSync(n,'utf8')).join('\n'));
    for(const n of ['main.js','manifest.json','styles.css'])fs.copyFileSync(n,dest+'/'+n);
  });
  }}]};

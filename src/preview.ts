@@ -52,8 +52,8 @@ export function preview(el:HTMLElement,value:string,format:Format,inline:boolean
   }
   el.empty();el.removeClass('cv-invalid');el.addClass(inline?'cv-inline':'cv-block');
   const description=inline&&format==='smiles'?value:format.toUpperCase();
-  el.setAttribute('aria-label',description+(edit?tr('，双击编辑'):tr('，只读')));
-  el.title=edit?tr('双击编辑 · ')+description:description;
+  el.setAttribute('aria-label',description+(edit?tr(Platform.isMobile?'，点按编辑':'，双击编辑'):tr('，只读')));
+  el.title=edit?tr(Platform.isMobile?'点按编辑 · ':'双击编辑 · ')+description:description;
   try{
     sizeGuard(value,format);
     if(format==='cdxml'){
@@ -131,7 +131,7 @@ export function preview(el:HTMLElement,value:string,format:Format,inline:boolean
   };
   el.tabIndex=0;
   el.setAttribute('role','button');
-  el.ondblclick=launch;
+  el.ondblclick=Platform.isMobile?null:launch;
   el.onmousedown=e=>{if(!(e.target as HTMLElement)?.closest('summary,details')){e.preventDefault();e.stopPropagation()}};
   el.onclick=e=>{if(Platform.isMobile)launch(e);else e.stopPropagation()};
   el.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')launch(e)};

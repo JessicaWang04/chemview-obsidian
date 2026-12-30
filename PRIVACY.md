@@ -1,4 +1,4 @@
-# Data handling in 0.5.0
+# Data handling in 0.6.0
 
 The plugin works inside your Obsidian vault. It does not require a login or a companion app. No client telemetry, remote recognition, external API, self-update or runtime download is included. These statements cover the plugin, not Obsidian, sync providers or other extensions.
 
@@ -10,4 +10,4 @@ The plugin works inside your Obsidian vault. It does not require a login or a co
 - Development tools can contact npm and GitHub to install or audit dependencies. The browser test uses synthetic data and substitutes host and clipboard APIs. Do not submit private vaults, experimental records, screenshots or credentials in issue reports.
 
 
-- Language selection is stored locally in the plugin configuration, which your vault sync provider may sync.
+- Language selection and the opt-in live formatting preference are stored locally in the plugin configuration, which your vault sync provider may sync.

@@ -4,6 +4,8 @@ let en=false;
 export function language(locale:string){en=!/^zh(?:[-_]|$)/i.test(locale)}
 export const english=()=>en;
 const messages:Record<string,string>={
+  "卡片视图": "Card view",
+  "表格视图": "Table view",
   "页面过于复杂，无法安全预览。": "This page exceeds the preview limit.",
   "无法生成结构预览。": "Could not render this structure.",
   "无法识别的绘图对象。": "Unrecognized drawing object.",
@@ -423,6 +425,10 @@ const messages:Record<string,string>={
   "内容过长，请用独立文件打开。": "Content too long. Open the file separately.",
   "此格式仅供预览。": "Preview only.",
   "查看原始 3D 坐标": "View original 3D coordinates",
+  "，点按编辑": ", tap to edit",
+  "点按编辑 · ": "Tap to edit · ",
+  "点按选择，再点「编辑」修改组分": "Tap to select, then tap Edit to change a component",
+  "先添加反应物或产物。点按组分选中，再点「编辑」修改。": "Add a reactant or product. Tap a component to select it, then tap Edit.",
   "，双击编辑": ", double-click to edit",
   "，只读": ", read-only",
   "双击编辑 · ": "Double-click to edit · ",

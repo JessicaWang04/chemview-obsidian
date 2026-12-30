@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 · local preview
+
+- Added optional Unicode formula formatting and symbol shortcuts, a molar mass breakdown and charge-aware text equation balancing.
+- Enabled mobile loading. Added touch-specific layout, card and table views, and single-tap structure editing. Reaction record and note formats are unchanged.
+
 ## 0.5.0
 
 - Added English controls, tooltips, validation messages, periodic table search and Markdown table headings. Switch between English and Chinese without translating saved names or frozen snapshots.

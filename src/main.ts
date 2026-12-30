@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 import {tr,english,language} from './i18n';
 import {getLanguage,Editor, MarkdownFileInfo, MarkdownPostProcessorContext, MarkdownRenderChild, MarkdownView, Notice, Plugin, TFile} from 'obsidian';
-import {alias,atLine,block,detect,focused,Format,guarded,inlineSmiles,matching,Mode,Token} from './notation';
+import {alias,atLine,block,detect,focused,Format,guarded,inlineSmiles,matching,Mode,Token,tokens} from './notation';
 import {livePreview} from './live';
+import {typingExtension} from './text/typing';
+import {ChemistryTools,Page} from './text/tools';
+import {formatChemistry,label} from './text/formula';
 import {asText,clearCache,failed,graphFrom,hideZoom,preview} from './preview';
 import {Draft,EditSpec,OriginalPanel,StructurePanel} from './panels';
 import {checkedMol as validateMol} from './chem/checked';
@@ -36,9 +39,57 @@ export default class ChemView extends Plugin {
     language(preferences.language==='en'||preferences.language==='zh'?preferences.language:auto);
     this.addCommand({id:'language',name:'Language · English / 中文',callback:async()=>{
       const next=english()?'zh':'en';
-      await this.saveData({...preferences,language:next});
+      preferences.language=next;
+      await this.saveData(preferences);
       new Notice(next==='zh'?'重新加载插件后使用中文。':'Reload ChemView to use English.');
     }});
+    const live=()=>preferences.liveChemistry===true;
+    const toggle=async()=>{
+      const next=!live();
+      await this.saveData({...preferences,liveChemistry:next});
+      preferences.liveChemistry=next;
+      new Notice(next?label('ChemView · Live formatting on','ChemView · 已开启实时排版'):label('ChemView · Live formatting off','ChemView · 已关闭实时排版'));
+    };
+    this.registerEditorExtension(typingExtension(live));
+    this.addCommand({id:'toggle-live-formatting',name:label('Toggle live chemistry formatting','开启或关闭实时化学排版'),callback:()=>{void toggle().catch(explain)}});
+    const tools=(editor:Editor,info:MarkdownFileInfo,page?:Page|'format')=>{
+      try{
+        if(info.file?.extension!=='md')throw Error(tr('请在 Markdown 笔记中编辑'));
+        const source=editor.getValue(),path=info.file.path;
+        const start=editor.getCursor('from'),end=editor.getCursor('to');
+        const from=editor.posToOffset(start),to=editor.posToOffset(end);
+        const selected=source.slice(from,to),line=editor.getLine(start.line);
+        const lineStart=from-start.ch;
+        const put=async(value:string,at:'selection'|'line'|'after')=>{
+          const a=at==='line'?lineStart:at==='after'?to:from;
+          const b=at==='line'?lineStart+line.length:to;
+          if(tokens(source).some(token=>a<token.to&&b>token.from)){
+            throw Error(label('Move the cursor outside the structure or reaction record.','请将光标移到结构或反应记录之外。'));
+          }
+          return this.replace({editor,path,source,from:a,to:b},value);
+        };
+        if(page==='format'){
+          const raw=selected||line;
+          const pretty=formatChemistry(raw);
+          void put(raw.replace(raw.trim(),pretty),selected?'selection':'line').catch(explain);
+          return;
+        }
+        const initial=page??(/->|=|→|↔|⇌|←|⇒/.test(selected||line)?'balance':selected?'mass':'symbols');
+        new ChemistryTools(this.app,{selected,line,live,toggle,commit:put},initial).open();
+      }catch(e){explain(e)}
+    };
+    for(const [id,name,tab] of [
+      ['chemistry-tools',label('Chemistry tools','化学工具'),undefined],
+      ['insert-symbol',label('Insert a chemistry symbol','插入化学符号'),'symbols'],
+      ['molar-mass',label('Calculate molar mass','计算摩尔质量'),'mass'],
+      ['balance-equation',label('Balance equation','配平化学方程式'),'balance'],
+      ['format-chemistry',label('Format formula or equation','排版化学式或方程式'),'format']
+    ] as const)this.addCommand({id,name,editorCallback:(editor,info)=>tools(editor,info,tab)});
+    this.addRibbonIcon('sigma',label('Chemistry tools','化学工具'),()=>{
+      const view=this.app.workspace.getActiveViewOfType(MarkdownView);
+      if(view?.getMode()==='source')tools(view.editor,view);
+      else new Notice(tr('请先进入笔记编辑模式'))
+    });
     const reaction=(editor:Editor,info:MarkdownFileInfo)=>{
       try{
         if(info.file?.extension!=='md')throw Error(tr('请在 Markdown 笔记中编辑'));
@@ -90,6 +141,11 @@ export default class ChemView extends Plugin {
       });
     }
     this.registerEvent(this.app.workspace.on('editor-menu',(menu,editor,ctx)=>{
+      menu.addItem(item=>item.setTitle(label('Chemistry tools','化学工具')).setIcon('sigma').onClick(()=>tools(editor,ctx)));
+      if(editor.somethingSelected()){
+        menu.addItem(item=>item.setTitle(label('Calculate molar mass','计算摩尔质量')).setIcon('calculator').onClick(()=>tools(editor,ctx,'mass')));
+        menu.addItem(item=>item.setTitle(label('Balance equation','配平化学方程式')).setIcon('equal').onClick(()=>tools(editor,ctx,'balance')));
+      }
       menu.addItem(item=>item.setTitle(tr('插入或编辑化学结构')).setIcon('hexagon').onClick(()=>this.command(editor,ctx,'inline')));
       menu.addItem(item=>item.setTitle(tr('反应与化学计量')).setIcon('flask-conical').onClick(()=>reaction(editor,ctx)));
     }));

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import {tr,english} from '../i18n';
-import {App,Modal} from 'obsidian';
+import {App,Modal,Platform} from 'obsidian';
 import {elements} from './elements';
 
 function position(n:number){
@@ -49,7 +49,7 @@ export class ElementPicker extends Modal{
       const found=buttons.filter(b=>!b.hidden);
       if(i>=0)buttons[i].click();else if(found.length===1)found[0].click()
     }};
-    search.focus()
+    if(!Platform.isMobile)search.focus()
   }
 }
 

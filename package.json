@@ -1,6 +1,6 @@
 {
   "name": "chemview-obsidian",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Offline molecular drawing and reaction records for Obsidian",
   "main": "main.js",
   "scripts": {
@@ -21,6 +21,7 @@
   "author": "JessicaWang04",
   "license": "MPL-2.0",
   "devDependencies": {
+    "@codemirror/language": "6.12.1",
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.43.13",
     "@types/node": "20.19.43",

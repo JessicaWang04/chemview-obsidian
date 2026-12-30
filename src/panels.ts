@@ -114,6 +114,7 @@ export class StructurePanel extends Panel{
       this.syncSpatial();
       if(this.dirtyText)hint(this.note,tr('按 Enter 生成结构，或按 Esc 还原输入。'));
     };
+    this.field.setAttribute('autocorrect','off');
     this.field.oninput=updateInput;
     this.field.onkeydown=e=>{
       if(e.isComposing)return;
@@ -172,7 +173,21 @@ export class StructurePanel extends Panel{
     this.displayMode();
     if(s.preserveSource)hint(this.note,tr('含外部属性的 MOL 仅支持画布编辑。'));
     // A touch user opening the editor to draw should not lose the canvas to the IME.
-    if(!s.initialError)host.querySelector<SVGSVGElement>('.cv-stage')?.focus({preventScroll:true});
+    if(!s.initialError){
+      this.pad.focus();
+      // Obsidian may auto-focus the first text input after onOpen on Android.
+      if(Platform.isMobile){
+        const doc=host.ownerDocument;
+        let touched=false;
+        const interacted=()=>{touched=true};
+        el.addEventListener('pointerdown',interacted,{once:true,capture:true});
+        this.field.addEventListener('focus',()=>{
+          if(!touched)doc.defaultView?.requestAnimationFrame(()=>{
+            if(this.pad&&host.isConnected&&!touched&&!this.dirtyText&&doc.activeElement===this.field)this.pad.focus();
+          });
+        },{once:true});
+      }
+    }
     if(s.initialError){
       this.currentSmiles='';this.dirtyText=true;this.applyBtn.disabled=false;
       this.field.value=s.smiles??'';hint(this.note,s.initialError);host.addClass('cv-paused');

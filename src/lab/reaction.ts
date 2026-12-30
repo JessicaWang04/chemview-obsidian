@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import {tr} from '../i18n';
-import {App,Modal,Notice} from 'obsidian';
+import {App,Modal,Notice,Platform} from 'obsidian';
 import {StructurePanel} from '../panels';
 import {renderMolecule} from '../draw';
 import {checkedMol} from '../chem/checked';
@@ -55,7 +55,7 @@ export function scheme(el:HTMLElement,r:Reaction,edit?:(row:Row)=>void,selectRow
       box.append(renderMolecule(f));
       rich(box.createSpan(),row.name||formula(f));
       if(edit&&selectRow){
-        box.tabIndex=0;box.setAttribute('role','button');box.title=tr('单击选择，双击编辑');
+        box.tabIndex=0;box.setAttribute('role','button');box.title=tr(Platform.isMobile?'点按选择，再点「编辑」修改组分':'单击选择，双击编辑');
         box.onclick=()=>selectRow(row);box.ondblclick=()=>edit(row);
         box.onkeydown=e=>{if(e.key==='Enter')edit(row)};
       }
@@ -77,6 +77,7 @@ export class ReactionPanel extends Modal{
   private applying=false;
   private freezeOnSave=false;
   private pendingImport='';
+  private cards=Platform.isMobile;
   private error!:HTMLElement;
   private preview!:HTMLElement;
   private textTarget?:HTMLInputElement;
@@ -178,7 +179,17 @@ export class ReactionPanel extends Modal{
     if(!r.rows.length)return;
     const wrap=panel.createDiv({cls:'cv4-scroll'}),table=wrap.createEl('table',{cls:'cv4-table'});
     const head=table.createEl('thead').createEl('tr');
-    for(const label of [tr('基准'),tr('角色'),tr('名称 / 分子式'),'MW','eq','mmol',tr('投料/理论 mg'),'mL',tr('纯度 %'),tr('浓度 M'),tr('密度 g/mL'),tr('实收 mg'),tr('收率 %')])head.createEl('th',{text:label});
+    const headers=[tr('基准'),tr('角色'),tr('名称 / 分子式'),'MW','eq','mmol',tr('投料/理论 mg'),'mL',tr('纯度 %'),tr('浓度 M'),tr('密度 g/mL'),tr('实收 mg'),tr('收率 %')];
+    for(const label of headers)head.createEl('th',{text:label});
+    if(Platform.isMobile){
+      const switcher=button(bar,'',()=>{this.cards=!this.cards;sync()},'cv6-switch');
+      const sync=()=>{
+        switcher.setText(this.cards?tr('表格视图'):tr('卡片视图'));
+        table.toggleClass('cv6-cards',this.cards);
+        wrap.scrollLeft=0;
+      };
+      sync();
+    }
     const body=table.createEl('tbody');
     const refreshNumbers:(()=>void)[]=[];
     for(const row of r.rows){
@@ -244,6 +255,12 @@ export class ReactionPanel extends Modal{
       field('concentration',row.concentration,product);
       field('density',row.density,product);field('actual',row.actual,!product);
       const y=rowEl.createEl('td',{text:num(a.yieldPct)});if((a.yieldPct??0)>100)y.addClass('cv4-error')
+      if(Platform.isMobile){
+        rowEl.dataset.product=String(product);
+        Array.from(rowEl.cells).forEach((cell,index)=>{cell.dataset.caption=headers[index]});
+        rowEl.querySelector('select')?.setAttribute('aria-label',tr('角色')+' '+row.id);
+        rowEl.querySelectorAll('input[type=number]').forEach(n=>n.setAttribute('inputmode','decimal'));
+      }
       refreshNumbers.push(()=>{const actual=calc(r,row).yieldPct;y.setText(num(actual));y.toggleClass('cv4-error',(actual??0)>100)});
     }
     for(const update of refreshNumbers)update();
@@ -286,11 +303,14 @@ export class ReactionPanel extends Modal{
       this.pendingImport='';
     });
     button(importLine,tr('识别组分'),submit,'cv4-load');
+    input.setAttribute('autocapitalize','off');
+    input.setAttribute('autocorrect','off');
+    input.spellcheck=false;
     input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)submit()};
     this.preview=el.createDiv({cls:'cv4-preview'});
     this.tableArea=el.ownerDocument.createElement('div');
     this.refresh();
-    if(!r.rows.length)el.createDiv({cls:'cv4-detail',text:tr('先添加反应物或产物。单击选中，双击修改分子。组分按角色自动排版并生成计量行。')});
+    if(!r.rows.length)el.createDiv({cls:'cv4-detail',text:tr(Platform.isMobile?'先添加反应物或产物。点按组分选中，再点「编辑」修改。':'先添加反应物或产物。单击选中，双击修改分子。组分按角色自动排版并生成计量行。')});
     const line=el.createDiv({cls:'cv4-line cv4-actions'});
     for(const tool of ['编辑','复制','左移','右移','上移','下移','对齐','旋转 30°','镜像','删除']){
       button(line,tr(tool),()=>tool==='编辑'?this.runTool(tool):this.change(()=>this.runTool(tool))).disabled=!r.rows.length;

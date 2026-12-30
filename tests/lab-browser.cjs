@@ -28,8 +28,16 @@ await page.evaluate(()=>{
  Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}});
  const editor={getValue:()=>doc,posToOffset:p=>p,offsetToPos:p=>p,getCursor:()=>pos,replaceRange:(s,a,b)=>{doc=doc.slice(0,a)+s+doc.slice(b)},setCursor:p=>pos=p,focus(){}};
  const view=Object.assign(new MarkdownView(),{file,editor});
+ window.invokeText=(command,string,start,end)=>{
+   window.doc=string;
+   const range={from:start,to:end};
+   editor.getCursor=which=>({line:0,ch:range[which]??end});
+   editor.getLine=()=>doc;
+   editor.posToOffset=p=>p.ch;
+   plugin.commands[command].editorCallback(editor,view);
+ };
  window.host={workspace:{on(){},getLeavesOfType:()=>[{view}]},vault:{on(){},getAbstractFileByPath:()=>file}};
- window.require=k=>k==='obsidian'?{Modal,Plugin,TFile,MarkdownView,Notice:class{constructor(t){msg.push(t)}},setIcon:(el,id)=>el.textContent='◇',Platform:{isMobile:false}}:{WidgetType:class{},ViewPlugin:{fromClass:()=>({})}};
+ window.require=k=>k==='obsidian'?{Modal,Plugin,TFile,MarkdownView,Notice:class{constructor(t){msg.push(t)}},setIcon:(el,id)=>el.textContent='◇',Platform:{isMobile:false}}:{EditorState:{transactionFilter:{of:f=>f}},WidgetType:class{},ViewPlugin:{fromClass:()=>({})}};
  window.module={exports:{}};window.exports=window.module.exports;
  window.start=()=>plugin.commands.reaction.editorCallback(editor,view);
  window.read=()=>{let el=document.querySelector('#read');el.empty();plugin.blocks['chemview-reaction'](doc.split('\n')[1] ? doc.split('\n').slice(1,doc.split('\n').indexOf('\x60\x60\x60')).join('\n'):'',el,{sourcePath:'test.md',getSectionInfo:()=>({lineStart:0,lineEnd:doc.split('\n').length-1})})}
@@ -136,6 +144,28 @@ await shot('en-editor');await click('.cv4-elements');
 await page.fill('.cv4-picker input','palladium');
 assert.equal(await page.locator('.cv4-periodic button:visible').count(),1);
 assert.equal(await page.locator('.cv4-picker .cv4-detail').innerText(),'Found 1 element');
+// The previous test leaves three nested dialogs open. Use an isolated editor for text commands.
+await page.evaluate(()=>document.querySelectorAll('.modal-container').forEach(e=>e.remove()));
+await page.setViewportSize({width:390,height:844});
+await page.evaluate(()=>invokeText('molar-mass','salt Ca(OH)2',5,12));
+assert.match(await page.locator('.cv6-value').innerText(),/74\.09/);
+await shot('mass-390');
+await click('.cv6-apply');
+assert.match(await page.evaluate(()=>window.doc),/^salt Ca\(OH\)2 \(M = 74\.09/);
+await page.evaluate(()=>invokeText('balance-equation','Fe + O2 -> Fe2O3',1,1));
+assert.equal(await page.locator('.cv6-value').innerText(),'4Fe + 3O₂ → 2Fe₂O₃');
+await click('.cv6-apply');
+assert.equal(await page.evaluate(()=>window.doc),'4Fe + 3O₂ → 2Fe₂O₃');
+await page.evaluate(()=>invokeText('insert-symbol','A B',1,1));
+await page.locator('[aria-label="⇌ ;eq"]').click();
+assert.equal(await page.evaluate(()=>window.doc),'A⇌ B');
+await page.evaluate(()=>invokeText('balance-equation','H2 -> H2O',2,2));
+assert.equal(await page.locator('.cv6-apply').count(),0);
+await page.fill('.cv6-input','H2 + O2 -> H2O');
+await page.evaluate(()=>window.doc='Another revision');
+await click('.cv6-apply');
+assert.equal(await page.evaluate(()=>window.doc),'Another revision');
+assert.ok(await page.locator('.cv6-body > .cv6-alert').innerText());
 assert.deepEqual(errors,[]);console.log('PASS',doc.length,locked.length,rendered.length)
 }catch(e){for(const page of browser.contexts().flatMap(c=>c.pages())){await page.screenshot({path:out+'/error.png'});console.log(await page.evaluate(()=>[window.msg,document.body.innerText.slice(-480)]))}throw e}
 finally{await browser.close()}

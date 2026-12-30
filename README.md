@@ -2,9 +2,20 @@
 
 Draw a molecule in the middle of a sentence, then double-click it to keep editing. ChemView also lets you rotate a 3D model, project a view back onto the drawing, and calculate amounts for a reaction.
 
-**Desktop · Obsidian 1.15.0 or later · English and Chinese · [中文指南](./README.zh-CN.md)**
+**0.6.0 local preview · Desktop and mobile · Obsidian 1.15.0 or later · English and Chinese · [中文指南](./README.zh-CN.md)**
 
 ![An Obsidian note compares fluorobenzene with chlorobenzene inline, then shows cyclohexane and two pairs of stereoisomers.](./images/structure-notes.png)
+
+## Chemistry tools
+
+Open a note in editing mode. Select the sigma icon or run **ChemView: Chemistry tools**. On a phone, add that command to the mobile toolbar. Use the command palette or the editor selection menu to go straight to a tool. Try [Chemistry tools](./examples/Chemistry%20tools.md).
+
+- **Molar mass** — Select `CuSO4·5H2O` or `Ca(OH)2`. View the atom counts and mass fractions, format the selection, or append the result. Values use the existing average atomic weights and exclude electron mass. Isotope labels and missing standard weights are not estimated.
+- **Balance equation** — Put the caret on an equation or select it. Preview the result before replacing it. Example: `Fe + O2 -> Fe2O3` becomes `4Fe + 3O₂ → 2Fe₂O₃`. Counts include electric charge. Specify charges as `Fe^3+`, `SO4^2-`, and electrons as `e-`. Use `·` for hydrates. Independent reactions, unresolved symbols and equations without a unique positive ratio are rejected. The tool cannot supply missing species.
+- **Symbols** — Tap a symbol to insert it without replacing selected text. Live shortcuts include `;delta`, `;eq`, `;mu`, `;deg`, `;pm` and `;to`. Finish with a space or another semicolon.
+- **Format as you type** — Off by default. Switch it on in the tools dialog or with the toggle command. Use ordinary text for formulas. Keep identifiers and SMILES inside code spans. Formatting skips paste, IME composition and recognized code, math, links and properties. Incomplete syntax and keyboard behavior vary. To format pasted text, select just the formula or equation and use **Format formula or equation**.
+
+On mobile, tap an inline drawing to reopen it, swipe the tool strips for more tools, and use the button under a reaction to edit it. Switch between cards and the full table in the reaction editor. Android 14 emulator checks used Obsidian 1.16.2. iOS and physical devices have not been verified. Back up the vault before installing a preview.
 
 ## Draw your first molecule
 
@@ -43,7 +54,7 @@ In the [example reaction](./examples/Reaction%20notebook.md), change acetic acid
 
 ![Dark theme showing an esterification scheme, the reference compound, four rows of quantities and an unchanged isolated mass.](./images/reaction-table.png)
 
-Select **Include Markdown table** to keep a readable table below the reaction. Put observations outside the generated table. ChemView does not balance reactions or validate experimental conditions. Verify units, molar masses, purity and ratios independently.
+Select **Include Markdown table** to keep a readable table below the reaction. Put observations outside the generated table. Text equation balancing does not change reaction records, select a limiting reagent or validate experimental conditions. Verify units, molar masses, purity and ratios independently.
 
 ## What stays in your vault
 
