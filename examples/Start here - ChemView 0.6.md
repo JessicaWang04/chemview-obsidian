@@ -36,4 +36,4 @@ Fe + O2 -> Fe2O3
 C1CCCCC1
 ```
 
-[[ChemView 0.6/Chemistry tools|更多公式练习]]　·　[[ChemView 0.6/反应与化学计量|反应与计量表]]　·　[[ChemView 0.6/Reaction notebook|Reaction notebook]]　·　[[ChemView 0.6/冻结记录示例|冻结记录]]
+[[Chemistry tools|更多公式练习]]　·　[[反应与化学计量|反应与计量表]]　·　[[Reaction notebook|Reaction notebook]]　·　[[冻结记录示例|冻结记录]]

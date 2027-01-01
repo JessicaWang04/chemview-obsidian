@@ -1,9 +1,8 @@
 # Changelog
 
-## 0.6.0 · local preview
+## 0.6.0
 
 - Added offline Chinese and English names for supported molecular graphs and optional plain-text captions on insertion.
-
 - Added optional Unicode formula formatting and symbol shortcuts, a molar mass breakdown and charge-aware text equation balancing.
 - Enabled mobile loading. Added touch-specific layout, card and table views, and single-tap structure editing. Reaction record and note formats are unchanged.
 
